@@ -1,0 +1,13 @@
+[deps]
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+UserConfig = "38191a5c-9707-409e-a5e4-8d538fd01011"
+VisualGeometryDatasets = "962a53e2-84f2-440b-bfbc-4e96ec28357f"
+
+[compat]
+LinearAlgebra = "1.10"
+Test = "1.10"
+UserConfig = "0.3, 1"
+
+[sources]
+VisualGeometryDatasets = {path = ".."}
