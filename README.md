@@ -11,6 +11,6 @@ Helper functions for caching and loading Visual Geometry datasets. Code for each
   - Images (`"graffiti2"`, with ground truth homographies and test regions, and `"rifle"`): `scenes = loadimagealignimages("graffiti2")`
   - Videos (`"book"`, `"bear"`, `"cat-plane"`), with initial target corners: `video = loadimagealignvideo("book")`
 - [TUM monoVO](https://cvg.cit.tum.de/data/datasets/mono-dataset) photometrically calibrated monocular visual odometry sequences (1 to 50), with exposure times, camera response, vignette and start/end segment ground truth: `seq = loadtummonovo(14)`. Each sequence is a 0.2-2.5 GB download.
-- [KITTI odometry](https://www.cvlibs.net/datasets/kitti/eval_odometry.php) stereo driving sequences (0 to 21), with calibration, and ground truth poses for sequences 0 to 10: `seq = loadkittiodometry(0)`. The grayscale images are a single 23 GB download for all sequences, and the color images (`images=:color`) 69 GB. Use `images=:none` to load just the calibration, timestamps and poses (2 MB).
+- [KITTI odometry](https://www.cvlibs.net/datasets/kitti/eval_odometry.php) stereo driving sequences (0 to 21), with calibration, and ground truth poses for sequences 0 to 10: `seq = loadkittiodometry(0)`. Each sequence is a 0.1-2.7 GB download with grayscale images, or 0.4-7.9 GB with color images (`images=:color`). Use `images=:none` to load just the calibration, timestamps and poses (2 MB).
 
 Pull requests for supporting other datasets are welcomed.

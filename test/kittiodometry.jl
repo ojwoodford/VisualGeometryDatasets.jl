@@ -20,10 +20,10 @@
     end
     @test eltype(loadkittiodometry(4, Float32; images=:none).poses[1]) == Float32
 
-    # The images are 23 GB (gray) and 69 GB (color), so use empty files in their place
+    # The images are large downloads, so use empty files in their place
     for (images, cameras) in ((:gray, (0, 1)), (:color, (2, 3)))
         for c in cameras
-            dir = joinpath(VisualGeometryDatasets.localpath(), "KITTIOdometry", string(images), "sequences", "04", "image_$c")
+            dir = joinpath(VisualGeometryDatasets.localpath(), "KITTIOdometry", string(images), "04", "image_$c")
             mkpath(dir)
             foreach(i -> touch(joinpath(dir, lpad(i, 6, '0') * ".png")), 0:270)
         end
@@ -33,5 +33,19 @@
         @test endswith(d.right[end], joinpath("image_$(cameras[2])", "000270.png"))
         @test (d.Pleft[1, 4] == 0) == (images == :gray)
     end
+end
+
+# This test downloads 560 MB, so only run it when asked
+if get(ENV, "VGD_TEST_KITTI", "") == "1"
+@testset "KITTI odometry images" begin
+    rm(joinpath(VisualGeometryDatasets.localpath(), "KITTIOdometry"); recursive=true)
+    for images in (:gray, :color)
+        d = loadkittiodometry(4; images)
+        @test length(d.left) == length(d.right) == length(d.times) == 271
+        @test all(f -> read(f, 4) == b"\x89PNG", [d.left; d.right])
+        # Only the images are left behind
+        @test readdir(joinpath(VisualGeometryDatasets.localpath(), "KITTIOdometry", string(images))) == ["04"]
+    end
+end
 end
 end
