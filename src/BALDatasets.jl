@@ -1,4 +1,4 @@
-import Pkg.PlatformEngines.download_verify, CodecBzip2.Bzip2DecompressorStream, VisualGeometryDatasets.localpath, Printf.@printf
+import Pkg.PlatformEngines.download_verify, CodecBzip2.Bzip2DecompressorStream, VisualGeometryDatasets.localpath, Printf.@printf, Printf.@sprintf
 using StaticArrays
 export loadbaldataset, readbalfile
 
